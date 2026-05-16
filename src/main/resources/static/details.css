@@ -1,0 +1,83 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    color: white;
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN BOX */
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 16px;
+
+    /* PURPLE FRAME */
+    border: 2px solid rgba(231, 79, 255, 0.6);
+    box-shadow: 0 0 20px rgba(217, 26, 255, 0.25);
+
+    backdrop-filter: blur(12px);
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 25px;
+}
+
+/* TEXT */
+.card p {
+    margin: 0;
+    font-size: 14px;
+    color: #f3f0ff;
+}
+
+/* ACTION BUTTONS */
+.actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* EDIT */
+.edit {
+    background: #3498db;
+}
+
+.edit:hover {
+    background: #2980b9;
+}
+
+/* BACK */
+.back {
+    background: rgb(246, 144, 255);
+}
+
+.back:hover {
+    background: #555;
+}

@@ -1,0 +1,59 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task Details</title>
+</head>
+<body>
+
+<h1 th:text="${task.title}"></h1>
+
+<p th:text="${task.description}"></p>
+
+<p th:text="${task.deadline}"></p>
+
+<p th:text="${task.status}"></p>
+
+<a href="/">Back</a>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task Details</title>
+    <link rel="stylesheet" th:href="@{/details.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 th:text="${task.title}"></h1>
+
+    <div class="card">
+
+        <p><b>Description:</b></p>
+        <p th:text="${task.description}"></p>
+
+        <p><b>Deadline:</b></p>
+        <p th:text="${task.deadline}"></p>
+
+        <p><b>Status:</b></p>
+        <p th:text="${task.status}"></p>
+
+    </div>
+
+    <div class="actions">
+
+        <a th:href="@{/edit/{id}(id=${task.id})}" class="btn edit">Edit</a>
+
+        <a href="/" class="btn back">Back</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

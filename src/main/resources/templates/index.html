@@ -1,0 +1,123 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TODO App</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="app-wrapper">
+
+    <div class="container">
+
+        <h1>MY TODO LIST</h1>
+
+        <form action="/add" method="post" class="task-form">
+            <input type="text" name="title" placeholder="What do you need to do?" required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <div class="task-list">
+
+            <div class="task-card" th:each="task : ${tasks}">
+
+                <a th:href="@{/task/{id}(id=${task.id})}"
+                    class="task-link"
+                    th:text="${task.title}">
+                </a>
+
+                <div class="task-actions">
+
+                    <form th:action="@{/complete/{id}(id=${task.id})}" method="get">
+                        <button type="submit" class="btn complete">✔ Done</button>
+                    </form>
+
+                    <form th:action="@{/delete/{id}(id=${task.id})}" method="get">
+                        <button type="submit" class="btn delete">✖ Delete</button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TODO App</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- LEFT: FORM -->
+    <div class="left-panel">
+
+        <h1>TODO</h1>
+
+        <form action="/add" method="post" class="form">
+
+            <input type="text" name="title" placeholder="Title" required>
+
+            <input type="text" name="description" placeholder="Description">
+
+            <input type="date" name="deadline">
+
+            <select name="status">
+                <option th:each="s : ${statuses}"
+                        th:value="${s}"
+                        th:text="${s}">
+                </option>
+            </select>
+
+            <button type="submit">Add Task</button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT: TASK LIST -->
+    <div class="right-panel">
+
+        <div class="task-list">
+
+            <div class="task-card" th:each="task : ${tasks}">
+
+                <a class="task-title"
+                   th:href="@{/task/{id}(id=${task.id})}"
+                   th:text="${task.title}">
+                </a>
+
+                <p class="task-status" th:text="${task.status}"></p>
+
+                <div class="actions">
+
+                    <a th:href="@{/edit/{id}(id=${task.id})}" class="btn edit">Edit</a>
+
+                    <a th:href="@{/delete/{id}(id=${task.id})}" class="btn delete">Delete</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

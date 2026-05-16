@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1f1c2c, #fd97ff);
+    color: white;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* PAGE LAYOUT */
+.page {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 10px;
+}
+
+/* LEFT */
+.left-panel {
+    flex: 1;
+}
+
+/* RIGHT */
+.right-panel {
+    flex: 2;
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+/* INPUTS */
+input, select {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* BUTTON */
+button {
+    padding: 12px;
+    background: #eb53ff;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+/* TASK LIST */
+.task-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* TASK CARD */
+.task-card {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-height: 120px; /* keeps cards stable */
+}
+
+/* TITLE */
+.task-title {
+    font-size: 18px;
+    color: white;
+    text-decoration: none;
+}
+
+/* STATUS */
+.task-status {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* ACTIONS */
+.actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+}
+
+.edit { background: #3498db; }
+.delete { background: #e74c3c; }
+.back { background: gray; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .page {
+        flex-direction: column;
+    }
+
+    .task-list {
+        grid-template-columns: 1fr;
+    }
+}
